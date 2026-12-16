@@ -46,8 +46,16 @@ selected_atoms.setParseAction(lambda x: sorted(set(x)))
 ion_number = Word(nums)
 ion_number.setParseAction(lambda x: int(x[0]))
 
+def parse_ion_range(tokens):
+    start, end = tokens
+    # An empty range would be treated as an omitted selection (all ions).
+    if start > end:
+        raise ValueError(f"Descending ion range {start}-{end}")
+    return list(range(start, end + 1))
+
+
 ion_number_range = ion_number + hyphen + ion_number
-ion_number_range.setParseAction(lambda x: list(range(x[0], x[1] + 1)))
+ion_number_range.setParseAction(parse_ion_range)
 
 ion_numbers = delimitedList(ion_number ^ ion_number_range)
 ion_numbers.setParseAction(lambda x: sorted(set(x)))
