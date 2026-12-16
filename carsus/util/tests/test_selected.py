@@ -84,3 +84,13 @@ def test_parse_species_entry(test_input, expected_list):
 ])
 def test_parse_selected_species(test_species, expected_list):
     assert parse_selected_species(test_species) == expected_list
+
+
+@pytest.mark.parametrize("selection", ["Li 2-1", "Fe 0, 4-2", "H; Ni 3-1"])
+def test_reversed_ion_range_is_rejected(selection):
+    with pytest.raises(ValueError, match="Descending ion range"):
+        parse_selected_species(selection)
+
+
+def test_single_ion_range_keeps_only_the_requested_stage():
+    assert parse_selected_species("Li 1-1") == [(3, 1)]
