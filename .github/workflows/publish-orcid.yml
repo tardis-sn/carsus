@@ -1,0 +1,18 @@
+name: publish-orcid
+run-name: publish ORCID result · ${{ github.event.workflow_run.display_title }}
+
+on:
+  workflow_run:
+    workflows: [orcid-check]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  comment-on-failure:
+    uses: atharva-2001/github_action_setup_lfs/.github/workflows/publish-orcid.yml@tardis-actions-consolidation
+    secrets: inherit

@@ -1,0 +1,9 @@
+name: orcid-check
+
+on:
+  pull_request:
+    branches: [master]
+
+jobs:
+  check-orcid:
+    uses: atharva-2001/github_action_setup_lfs/.github/workflows/orcid.yml@tardis-actions-consolidation

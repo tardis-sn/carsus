@@ -1,0 +1,10 @@
+name: gsoc-issues-auto-close
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  close-untemplated-issue:
+    uses: atharva-2001/github_action_setup_lfs/.github/workflows/gsoc-issues-auto-close.yml@tardis-actions-consolidation
+    secrets: inherit
