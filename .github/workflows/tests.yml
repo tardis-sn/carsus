@@ -39,6 +39,7 @@ jobs:
       atom-data-sparse: false
       regression-data-repo: tardis-sn/carsus-regression-data
       allow_lfs_pull: ${{ github.ref == 'refs/heads/master' || contains(github.event.pull_request.labels.*.name, 'git-lfs-pull') }}
+      save-on-pull-request: true
 
   build:
     if: github.repository_owner == 'tardis-sn'
