@@ -19,7 +19,7 @@ jobs:
           path: carsus/
 
       - name: Setup regression data via LFS
-        uses: ./.github/actions/setup_lfs
+        uses: tardis-sn/tardis-actions/setup-lfs@main
         with:
             regression-data-repo: tardis-sn/carsus-regression-data
             atom-data-sparse: false
@@ -56,12 +56,10 @@ jobs:
             fi
           done
 
-      - uses: mamba-org/setup-micromamba@v3
+      - name: Setup environment
+        uses: tardis-sn/tardis-actions/setup-env@main
         with:
-          environment-file: conda-lock.yml
-          init-shell: bash
-          cache-environment: true
-          cache-downloads: true 
+          lockfile-path: conda-lock.yml
           environment-name: carsus
 
       - name: Install package

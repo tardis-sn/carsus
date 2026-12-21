@@ -1,0 +1,17 @@
+name: utility
+
+on:
+  pull_request_target:
+    branches:
+      - master
+
+# pull_request_target runs with secrets, so no job checks out or runs PR code.
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  utility:
+    uses: tardis-sn/tardis-actions/.github/workflows/util.yml@main
+    secrets: inherit

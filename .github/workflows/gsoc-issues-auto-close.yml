@@ -1,0 +1,10 @@
+name: gsoc-issues-auto-close
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  close-untemplated-issue:
+    uses: tardis-sn/tardis-actions/.github/workflows/gsoc-issues-auto-close.yml@main
+    secrets: inherit
