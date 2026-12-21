@@ -19,7 +19,7 @@ jobs:
           path: carsus/
 
       - name: Setup regression data via LFS
-        uses: atharva-2001/github_action_setup_lfs/setup-lfs@tardis-actions-consolidation
+        uses: tardis-sn/tardis-actions/setup-lfs@main
         with:
             regression-data-repo: tardis-sn/carsus-regression-data
             atom-data-sparse: false
@@ -57,7 +57,7 @@ jobs:
           done
 
       - name: Setup environment
-        uses: atharva-2001/github_action_setup_lfs/setup-env@tardis-actions-consolidation
+        uses: tardis-sn/tardis-actions/setup-env@main
         with:
           lockfile-path: conda-lock.yml
           environment-name: carsus

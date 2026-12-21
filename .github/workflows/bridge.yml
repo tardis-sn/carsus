@@ -85,7 +85,7 @@ jobs:
         run: ln -s ${{ github.workspace }}/carsus-data-cmfgen/atomic /tmp/atomic
 
       - name: Setup environment
-        uses: atharva-2001/github_action_setup_lfs/setup-env@tardis-actions-consolidation
+        uses: tardis-sn/tardis-actions/setup-env@main
         with:
           lockfile-path: carsus/conda-lock.yml
           environment-name: carsus

@@ -42,7 +42,7 @@ defaults:
 
 jobs:
   check-for-changes:
-    uses: atharva-2001/github_action_setup_lfs/.github/workflows/docs-check-for-changes.yml@tardis-actions-consolidation
+    uses: tardis-sn/tardis-actions/.github/workflows/docs-check-for-changes.yml@main
 
   build-docs:
     runs-on: ubuntu-latest
@@ -83,7 +83,7 @@ jobs:
         run: ln -s ${{ github.workspace }}/carsus-data-cmfgen/atomic /tmp/atomic
 
       - name: Setup environment
-        uses: atharva-2001/github_action_setup_lfs/setup-env@tardis-actions-consolidation
+        uses: tardis-sn/tardis-actions/setup-env@main
         with:
           lockfile-path: conda-lock.yml
           environment-name: carsus
