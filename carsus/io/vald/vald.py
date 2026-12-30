@@ -271,11 +271,13 @@ class VALDReader(object):
             wave_units,
         ) = self.check_wavelength_column_medium_and_units()
         vald.loc[:, "wavelength"] = (
-            (vald[wave_col_name].values * wave_units).to(u.AA).value
+            (vald[wave_col_name].values * wave_units)
+            .to(u.AA, equivalencies=u.spectral())
+            .value
         )
         if wave_air:
             vald.loc[:, "wavelength"] = convert_wavelength_air2vacuum(
-                (vald["wavelength"].values * wave_units).to(u.AA).value
+                vald["wavelength"].values
             )
 
         del vald["elm_ion"]
