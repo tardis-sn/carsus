@@ -145,3 +145,24 @@ def test_vald_short_stellar_linelist_molecules(
         ],
         [log_gf, e_low, v_mic, ion_charge],
     )
+
+
+@pytest.mark.parametrize(
+    "header, value, expected_wavelength",
+    [
+        ("WL_air(A)", 5000.0, 5001.394869),
+        ("WL_air(nm)", 500.0, 5001.394869),
+        ("WL_vac(A)", 5000.0, 5000.0),
+        ("WL_vac(nm)", 500.0, 5000.0),
+        ("WL_vac(cm-1)", 20000.0, 5000.0),
+    ],
+)
+def test_vald_wavelength_units(tmp_path, header, value, expected_wavelength):
+    """Wavelengths are given in Angstrom in vacuum for every unit and medium."""
+    fname = tmp_path / "vald.dat"
+    fname.write_text(
+        f"Elm Ion {header} log gf* E_low(eV) J lo E_up(eV) J up lower upper mean Rad. Stark Waals\n"
+        f"'Fe 1', {value}, -2.5, 0.2, 3.0, 2.7, 4.0, 1.5, 1.5, 1.5, 8.0, -6.0, -7.8,\n"
+    )
+    linelist = VALDReader(fname=str(fname)).linelist_atoms
+    assert_allclose(linelist["wavelength"], [expected_wavelength], rtol=1e-9)
