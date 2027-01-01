@@ -113,4 +113,4 @@ def read_lanl_available_ions(lanl_data_dir):
                 continue
             ion_tuple = (atomic_number, ion_charge)
             ion_fname_dict[ion_tuple] = (ion_levels_fname, ion_lines_fname)
-        return ion_fname_dict
+    return ion_fname_dict
